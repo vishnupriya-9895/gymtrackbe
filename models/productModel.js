@@ -1,0 +1,41 @@
+const mongoose=require('mongoose')
+ const productSchema=mongoose.Schema({
+ProductName:{
+    type:String,
+    required:true,
+},
+Price:{
+     type:Number,
+    required:true,
+},
+discountPrice:{
+    type:Number,
+    default:0, 
+ },
+Category:{
+     type:String,
+    required:true,
+},
+StockQuantity:{
+ type:Number,
+    required:true,
+},
+productDesc:{
+     type:String,
+    required:true,
+},
+imgUrl:{
+   type:String,
+    required:true,
+},
+uploadedImages:{
+ type:Array,
+    required:true,
+},
+userMail:{
+    type:String,
+    required:true,
+}
+ })
+ const productModel=mongoose.model('products',productSchema)
+ module.exports=productModel
