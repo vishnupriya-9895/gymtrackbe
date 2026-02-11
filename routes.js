@@ -7,7 +7,7 @@ const nutrientsController=require('./controllers/nutrientsController');
 const workoutController=require("./controllers/workoutController");
 const jwtAdminMiddleware = require("./middleware/jwtAdminMiddleware");
 const router = new express.Router();
-
+const sellerController=require('./controllers/sellerController')
 router.post("/registerUser", authControllers.registerUser);
 router.post("/loginUser", authControllers.loginUser);
 router.post("/googleLoginApi", authControllers.googleLoginApi);
@@ -20,5 +20,6 @@ router.get("/allnutrienst",nutrientsController.allnutrienst)
 router.post("/addWorkout",jwtAdminMiddleware,multerConfig.array('uploadedImages'),workoutController.addWorkout)
 router.get("/getWorkout",workoutController.getWorkout)
 router.get("/getSingleWorkout/:id",workoutController.getSingleWorkout)
-router.get("/getAllUsers",jwtMiddleware,authControllers.getAllUsers)
+router.get("/getAllUsers",jwtAdminMiddleware,authControllers.getAllUsers)
+router.get("/getSellerProfile",jwtMiddleware,sellerController.getSellerProfile)
 module.exports = router;

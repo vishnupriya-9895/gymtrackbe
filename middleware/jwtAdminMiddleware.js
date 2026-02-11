@@ -2,7 +2,8 @@ const jwt=require("jsonwebtoken")
 const jwtAdminMiddleware=async(req,res,next)=>{
 try {
     let token=req.headers.authorization.split(" ")[1]
-    let decode=jwt.verify(token,process.env.jwtSecertKey)
+    let decode=jwt.verify(token, process.env.jwtSecretKey)
+
     if(decode){
 if(decode.userType=="admin"){
     next()
